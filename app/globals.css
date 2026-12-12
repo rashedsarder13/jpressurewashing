@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+ * Brand colours. These are provisional: the Facebook logo could not be retrieved.
+ * To match the logo, change the values here and the whole site follows.
+ */
+@theme {
+  --color-navy-950: #061524;
+  --color-navy-900: #0a1f33;
+  --color-navy-800: #12304c;
+  --color-brand-700: #08528c;
+  --color-brand-600: #0b63a8;
+  --color-brand-200: #b9d8f0;
+  --color-action-500: #ffb400;
+  --color-action-400: #ffc533;
+  --color-paper: #f4f6f7;
+  --color-line: #dbe1e6;
+  --color-muted: #4d5d6c;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-headline), "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white text-navy-900 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold uppercase;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-18 sm:py-24 lg:py-28;
+  }
+  .h-section {
+    @apply text-4xl leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .eyebrow {
+    @apply mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.18em] text-brand-600;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1 w-9 bg-action-500;
+  }
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-sm px-6 py-3 text-center text-base font-bold uppercase tracking-wide transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-action-500 text-navy-950 hover:bg-action-400;
+  }
+  .btn-dark {
+    @apply bg-navy-900 text-white hover:bg-brand-700;
+  }
+  .btn-outline {
+    @apply border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+  .btn-outline-light {
+    @apply border-2 border-white/70 text-white hover:border-white hover:bg-white hover:text-navy-900;
+  }
+  .text-link {
+    @apply inline-flex items-center gap-2 font-bold text-brand-600 underline decoration-2 underline-offset-4 hover:text-navy-900;
+  }
+  .field {
+    @apply w-full rounded-sm border border-[#8b9aa8] bg-white px-4 py-3 text-base text-navy-900 placeholder:text-[#6b7a88] focus:border-brand-600;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-2 border-[#b3261e];
+  }
+}
+
+/* Scroll reveal: CSS only, progressive enhancement. Content is visible without support. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
